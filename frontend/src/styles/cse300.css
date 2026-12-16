@@ -1,0 +1,151 @@
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.mini-stat {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  text-align: center;
+}
+
+.mini-stat span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.mini-stat strong {
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.inline-form label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.inline-form input,
+.inline-form select {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  min-width: 150px;
+}
+
+.bed-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0 1rem;
+}
+
+.bed-chip {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.bed-chip.occupied {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.bed-chip.maintenance {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+button.bed-chip {
+  cursor: pointer;
+}
+
+.row-selected {
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.muted-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.coverage-box {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+}
+
+.coverage-box p {
+  margin: 0.2rem 0;
+}
+
+.badge-approved {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.badge-partially_approved {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-rejected {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.badge-admitted {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-discharged {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.payment-result {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.payment-result .result-icon {
+  font-size: 3rem;
+}
+
+body.dark .mini-stat,
+body.dark .coverage-box {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+body.dark .inline-form input,
+body.dark .inline-form select {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}

@@ -13,6 +13,8 @@ const appointmentSchema = new mongoose.Schema(
       enum: ["pending", "confirmed", "completed", "cancelled"],
       default: "pending",
     },
+    confirmationNotified: { type: Boolean, default: false },
+    reminderSent: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

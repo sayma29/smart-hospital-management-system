@@ -3,6 +3,7 @@ import Appointment from "../models/Appointment.js";
 import Doctor from "../models/Doctor.js";
 import Invoice from "../models/Invoice.js";
 import { protect, authorize } from "../middleware/auth.js";
+import { notifyAppointmentConfirmed } from "../services/reminders.js";
 
 const router = express.Router();
 
@@ -103,6 +104,7 @@ router.put("/:id", protect, async (req, res) => {
     if (!appointment) return res.status(404).json({ message: "Appointment not found" });
 
     const { status, date, time } = req.body;
+    const previousStatus = appointment.status;
 
     if (req.user.role === "patient") {
       if (String(appointment.patient) !== String(req.user._id)) {
@@ -139,6 +141,12 @@ router.put("/:id", protect, async (req, res) => {
     }
 
     await appointment.save();
+
+    if (appointment.status === "confirmed" && previousStatus !== "confirmed") {
+      const notifying = notifyAppointmentConfirmed(appointment._id);
+      if (process.env.NOTIFY_AWAIT === "true") await notifying;
+    }
+
     res.json(appointment);
   } catch (err) {
     res.status(500).json({ message: err.message });

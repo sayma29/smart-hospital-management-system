@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import api from "../api/axios.js";
 import Alert from "../components/Alert.jsx";
+import WardsAdmissions from "../components/WardsAdmissions.jsx";
 
 const TABS = [
   { label: "Overview", icon: "📊" },
@@ -10,6 +11,7 @@ const TABS = [
   { label: "Staff", icon: "🧑‍💼" },
   { label: "Appointments", icon: "🗂️" },
   { label: "Invoices", icon: "💳" },
+  { label: "Wards & Admissions", icon: "🏥" },
 ];
 
 export default function AdminDashboard() {
@@ -37,6 +39,7 @@ export default function AdminDashboard() {
         {tab === "Staff" && <ManageStaff />}
         {tab === "Appointments" && <AllAppointments />}
         {tab === "Invoices" && <AllInvoices />}
+        {tab === "Wards & Admissions" && <WardsAdmissions />}
       </div>
     </div>
   );
